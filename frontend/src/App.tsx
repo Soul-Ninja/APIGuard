@@ -306,6 +306,7 @@ export default function App() {
     const handlePortfolioTheme = (event: MessageEvent) => {
       const message = event.data;
       const trustedOrigin = event.origin === 'https://adhyan-25.github.io'
+        || event.origin === 'https://portfolio-mocha-phi-xhl5xlv3sa.vercel.app'
         || /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(event.origin);
       if (event.source !== window.parent || !trustedOrigin) return;
       if (message?.type !== 'portfolio:set-theme') return;
@@ -331,7 +332,9 @@ export default function App() {
     let parentOrigin: string | null = null;
     try {
       const candidate = new URL(document.referrer).origin;
-      if (candidate === 'https://adhyan-25.github.io' || /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(candidate)) {
+      if (candidate === 'https://adhyan-25.github.io'
+        || candidate === 'https://portfolio-mocha-phi-xhl5xlv3sa.vercel.app'
+        || /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(candidate)) {
         parentOrigin = candidate;
       }
     } catch { /* direct visits have no portfolio referrer */ }
