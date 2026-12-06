@@ -83,6 +83,7 @@ export default function App() {
       return false;
     }
   });
+  const latestPortfolioThemeRequest = useRef(-1);
   // On a wide screen the wordmark flies into the toolbar as the logo; on a narrow one the banner just scrolls away
   const wide = useMediaQuery('(min-width: 1240px)');
   const logoDocks = !bannerCollapsed && wide;
@@ -300,6 +301,35 @@ export default function App() {
     document.documentElement.style.colorScheme = theme;
     try { localStorage.setItem('apiguard.theme', theme); } catch { /* storage may be blocked */ }
   }, [theme]);
+
+  useEffect(() => {
+    const handlePortfolioTheme = (event: MessageEvent) => {
+      const message = event.data;
+      const trustedOrigin = event.origin === 'https://adhyan-25.github.io'
+        || /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(event.origin);
+      if (event.source !== window.parent || !trustedOrigin) return;
+      if (message?.type !== 'portfolio:set-theme') return;
+      if ((message.theme !== 'light' && message.theme !== 'dark') || !Number.isInteger(message.requestId)) return;
+      if (message.requestId < latestPortfolioThemeRequest.current) return;
+
+      latestPortfolioThemeRequest.current = message.requestId;
+      document.documentElement.dataset.theme = message.theme;
+      document.documentElement.style.colorScheme = message.theme;
+      try { localStorage.setItem('apiguard.theme', message.theme); } catch { /* storage may be blocked */ }
+      setTheme(message.theme);
+
+      // Acknowledge after React has rendered and the browser has had a paint opportunity.
+      window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
+        if (latestPortfolioThemeRequest.current !== message.requestId) return;
+        window.parent.postMessage(
+          { type: 'portfolio:theme-applied', theme: message.theme, requestId: message.requestId },
+          event.origin,
+        );
+      }));
+    };
+    window.addEventListener('message', handlePortfolioTheme);
+    return () => window.removeEventListener('message', handlePortfolioTheme);
+  }, []);
 
   return (
     <div className="min-h-screen w-full text-slate-200 flex flex-col">
