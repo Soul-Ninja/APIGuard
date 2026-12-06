@@ -48,7 +48,11 @@ const scrollToSection = (id: SectionId) => {
 
 export default function App() {
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    try { return localStorage.getItem('apiguard.theme') === 'dark' ? 'dark' : 'light'; }
+    try {
+      const requested = new URLSearchParams(window.location.search).get('theme');
+      if (requested === 'dark' || requested === 'light') return requested;
+      return localStorage.getItem('apiguard.theme') === 'dark' ? 'dark' : 'light';
+    }
     catch { return 'light'; }
   });
   const { nodes, edges, isLoading: isGraphLoading, importSpec, loadGraph } = useGraph();
