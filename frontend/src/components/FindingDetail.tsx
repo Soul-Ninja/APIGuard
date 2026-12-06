@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Copy, Check, GitBranch, Terminal, ShieldAlert, Sparkles, ShieldCheck } from 'lucide-react';
+import React from 'react';
+import { GitBranch, Terminal, ShieldAlert, Sparkles, ShieldCheck } from 'lucide-react';
 import type { Finding } from '../types';
 import { getCategoryBadge } from './FindingsList';
 
@@ -16,14 +16,7 @@ export const FindingDetail: React.FC<FindingDetailProps> = ({
   onOpenRemediation,
   onApplyReferenceFixAndRescan 
 }) => {
-  const [copied, setCopied] = useState(false);
   const catMeta = getCategoryBadge(finding.category);
-
-  const handleCopyCurl = () => {
-    navigator.clipboard.writeText(finding.repro_curl);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
 
   return (
     <div className="flex flex-col h-full bg-slate-950 border border-slate-700 rounded-xl overflow-hidden shadow-xl text-xs font-mono">
@@ -205,13 +198,6 @@ export const FindingDetail: React.FC<FindingDetailProps> = ({
               <Terminal className="w-3.5 h-3.5 text-emerald-400" />
               Reproduction cURL (Sanitized Credentials)
             </span>
-            <button
-              onClick={handleCopyCurl}
-              className="flex items-center gap-1 px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px] border border-slate-600 transition"
-            >
-              {copied ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
-              <span>{copied ? 'Copied' : 'Copy cURL'}</span>
-            </button>
           </div>
           <code className="block p-2 rounded bg-slate-800 border border-slate-700 text-[10px] text-slate-300 break-all select-all">
             {finding.repro_curl}

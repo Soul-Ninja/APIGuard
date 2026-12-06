@@ -3,8 +3,6 @@ import {
   X, 
   FileText, 
   Download, 
-  Copy, 
-  Check, 
   Printer, 
   ShieldAlert, 
   ShieldCheck, 
@@ -56,7 +54,6 @@ export const AuditReportModal: React.FC<AuditReportModalProps> = ({
   isTargetPatched = false,
 }) => {
   const [activeTab, setActiveTab] = useState<'preview' | 'markdown'>('preview');
-  const [copied, setCopied] = useState(false);
 
   const reportDate = useMemo(() => new Date().toLocaleString(), []);
   const reportTimestamp = useMemo(() => new Date().toISOString().replace(/[:.]/g, '-'), []);
@@ -293,12 +290,6 @@ export const AuditReportModal: React.FC<AuditReportModalProps> = ({
     }
   };
 
-  const handleCopyMarkdown = () => {
-    navigator.clipboard.writeText(markdownContent);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
   return (
     <div className={inline ? 'font-mono select-none' : 'fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 font-mono select-none'}>
       <div className={inline ? 'w-full min-h-[calc(100vh-120px)] bg-slate-950 border-2 border-slate-700 flex flex-col text-xs' : 'w-full max-w-4xl h-[88vh] bg-slate-950 rounded-2xl overflow-hidden border border-slate-600 shadow-2xl flex flex-col text-xs'}>
@@ -499,14 +490,6 @@ export const AuditReportModal: React.FC<AuditReportModalProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <button
-              onClick={handleCopyMarkdown}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 transition font-bold"
-            >
-              {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-              <span>{copied ? 'Copied MD!' : 'Copy Markdown'}</span>
-            </button>
-
             <button
               onClick={handleDownloadMarkdown}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 transition font-bold"

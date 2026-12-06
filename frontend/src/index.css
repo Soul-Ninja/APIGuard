@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+html, body, body * { -webkit-user-select: none !important; user-select: none !important; }
+
 /* ============================================================
    PAPER & GRACE: a light pixel theme
    Cream paper with a faint grid, near-black pixel type with a lime
@@ -108,6 +110,7 @@
   --gold-deep: #a8873a;
   --moss: #5d7a14;
   --blood: #b3342b;
+  color-scheme: light;
 }
 
 @layer base {
@@ -344,3 +347,103 @@ input[type="checkbox"]:checked::after { content: ""; width: 8px; height: 8px; ba
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; flex: none;
   min-height: 56px; padding: 8px 20px; background: var(--paper); border-bottom: 2px solid var(--line);
 }
+/* Dark mode keeps APIGuard’s paper, leaf-green and gold palette while swapping the paper/ink contrast. */
+:root[data-theme="dark"] {
+  --paper: #121714;
+  --card: #1b241e;
+  --ink: #f1f1df;
+  --ink-soft: #c1c8a6;
+  --line: #354238;
+  --line-strong: #536548;
+  --lime: #d8e820;
+  --lime-soft: #39431f;
+  --gold: #e8c060;
+  --gold-deep: #c59b43;
+  --moss: #a9c45f;
+  --blood: #f07869;
+  color-scheme: dark;
+  --color-amber-50: #f8f1de;
+  --color-amber-100: #f1e6cc;
+  --color-amber-200: #e5d4ab;
+  --color-amber-300: #d4b87c;
+  --color-amber-400: #be9742;
+  --color-amber-500: #a97508;
+  --color-amber-600: #89610b;
+  --color-amber-700: #6c4f0d;
+  --color-amber-800: #4f3d0f;
+  --color-amber-900: #3b3011;
+  --color-amber-950: #2c2712;
+  --color-blue-50: #eff0eb;
+  --color-blue-100: #dfe4e5;
+  --color-blue-200: #c4cfda;
+  --color-blue-300: #9cb1cc;
+  --color-blue-400: #6b8cb9;
+  --color-blue-500: #3a66a6;
+  --color-blue-600: #335586;
+  --color-blue-700: #2c4669;
+  --color-blue-800: #25374b;
+  --color-blue-900: #202c37;
+  --color-blue-950: #1d2528;
+  --color-cyan-50: #eef2ea;
+  --color-cyan-100: #dde7e2;
+  --color-cyan-200: #c0d5d5;
+  --color-cyan-300: #96bcc2;
+  --color-cyan-400: #619bab;
+  --color-cyan-500: #2c7b94;
+  --color-cyan-600: #286678;
+  --color-cyan-700: #24525e;
+  --color-cyan-800: #203f45;
+  --color-cyan-900: #1d3133;
+  --color-cyan-950: #1b2826;
+  --color-emerald-50: #f2f2df;
+  --color-emerald-100: #e5e7ce;
+  --color-emerald-200: #ced5af;
+  --color-emerald-300: #aebb82;
+  --color-emerald-400: #869a4b;
+  --color-emerald-500: #5d7a14;
+  --color-emerald-600: #4e6514;
+  --color-emerald-700: #405214;
+  --color-emerald-800: #323e14;
+  --color-emerald-900: #293114;
+  --color-emerald-950: #222714;
+  --color-purple-50: #f3eeeb;
+  --color-purple-100: #e8e1e5;
+  --color-purple-200: #d4c9db;
+  --color-purple-300: #b7a7cc;
+  --color-purple-400: #937cba;
+  --color-purple-500: #6f52a8;
+  --color-purple-600: #5c4687;
+  --color-purple-700: #4a3a6a;
+  --color-purple-800: #392f4c;
+  --color-purple-900: #2d2738;
+  --color-purple-950: #242229;
+  --color-rose-50: #f9ece1;
+  --color-rose-100: #f3dcd1;
+  --color-rose-200: #e8c0b6;
+  --color-rose-300: #d9988e;
+  --color-rose-400: #c6665c;
+  --color-rose-500: #b3342b;
+  --color-rose-600: #912e26;
+  --color-rose-700: #722921;
+  --color-rose-800: #53241d;
+  --color-rose-900: #3d201a;
+  --color-rose-950: #2e1e17;
+  --color-slate-50: #fffdf5;
+  --color-slate-100: #fbf7e6;
+  --color-slate-200: #f1ecd2;
+  --color-slate-300: #e2dbb8;
+  --color-slate-400: #c9c29c;
+  --color-slate-500: #76764f;
+  --color-slate-600: #5f6040;
+  --color-slate-700: #46472f;
+  --color-slate-800: #2e3220;
+  --color-slate-900: #1d2118;
+  --color-slate-950: #12150f;
+  --color-white: #fffcf1;
+  --color-black: #181a14;
+}
+
+.mode-toggle { display: inline-flex; align-items: center; gap: 4px; padding: 3px; border: 2px solid var(--ink); background: var(--card); }
+.mode-toggle button { display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 15px; cursor: pointer; }
+.mode-toggle button[aria-pressed='true'] { background: var(--lime); color: var(--ink); }
+.mode-toggle button:hover { background: var(--lime-soft); }

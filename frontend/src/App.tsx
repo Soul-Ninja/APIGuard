@@ -31,6 +31,7 @@ import { BrandDock } from './components/BrandDock';
 import { useMediaQuery } from './hooks/useMediaQuery';
 import type { Finding, DryRunResponse } from './types';
 import { apiClient, IS_DEMO } from './api/client';
+import { ThemeToggle } from './ThemeToggle';
 
 
 
@@ -46,6 +47,10 @@ const scrollToSection = (id: SectionId) => {
 };
 
 export default function App() {
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    try { return localStorage.getItem('apiguard.theme') === 'dark' ? 'dark' : 'light'; }
+    catch { return 'light'; }
+  });
   const { nodes, edges, isLoading: isGraphLoading, importSpec, loadGraph } = useGraph();
   const { 
     isScanning, 
@@ -286,6 +291,12 @@ export default function App() {
   const modelOk = modelStatusText.startsWith('model call: tested');
   const modelWarn = modelStatusText.includes('configured');
 
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+    try { localStorage.setItem('apiguard.theme', theme); } catch { /* storage may be blocked */ }
+  }, [theme]);
+
   return (
     <div className="min-h-screen w-full text-slate-200 flex flex-col">
 
@@ -371,6 +382,7 @@ export default function App() {
           <button className="btn-ghost" onClick={toggleBanner} title={bannerCollapsed ? 'Show the banner' : 'Hide the banner'} aria-label={bannerCollapsed ? 'Show the banner' : 'Hide the banner'}>
             {bannerCollapsed ? <ChevronDown className="w-4 h-4" /> : <ChevronUp className="w-4 h-4" />}
           </button>
+          <ThemeToggle theme={theme} onChange={setTheme} />
 
           <button
             onClick={handleRunScan}

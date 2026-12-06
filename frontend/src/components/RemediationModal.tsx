@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Sparkles, Copy, Check, ShieldCheck, AlertTriangle, Code2, Play, Terminal, CheckCircle2 } from 'lucide-react';
+import { X, Sparkles, ShieldCheck, AlertTriangle, Code2, Play, Terminal, CheckCircle2 } from 'lucide-react';
 import type { Finding, RemediationResponse } from '../types';
 import { apiClient } from '../api/client';
 
@@ -18,8 +18,6 @@ export const RemediationModal: React.FC<RemediationModalProps> = ({
 }) => {
   const [data, setData] = useState<RemediationResponse | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [copiedPatch, setCopiedPatch] = useState(false);
-  const [copiedTest, setCopiedTest] = useState(false);
   const [isApplyingFix, setIsApplyingFix] = useState(false);
 
   // Test model button state
@@ -62,17 +60,6 @@ export const RemediationModal: React.FC<RemediationModalProps> = ({
   useEffect(() => {
     fetchRemediation();
   }, [finding]);
-
-  const copyToClipboard = (text: string, isTest: boolean) => {
-    navigator.clipboard.writeText(text);
-    if (isTest) {
-      setCopiedTest(true);
-      setTimeout(() => setCopiedTest(false), 2000);
-    } else {
-      setCopiedPatch(true);
-      setTimeout(() => setCopiedPatch(false), 2000);
-    }
-  };
 
   const handleApplyFix = async () => {
     if (!onApplyReferenceFixAndRescan) return;
@@ -281,13 +268,6 @@ export const RemediationModal: React.FC<RemediationModalProps> = ({
                 <span className="text-[11px] font-bold text-slate-300">
                   Verification Unit Test (Pytest / FastAPI TestClient)
                 </span>
-                <button
-                  onClick={() => copyToClipboard(data.unit_test, true)}
-                  className="flex items-center gap-1 text-[10px] text-cyan-400 hover:text-cyan-300 bg-cyan-950/40 px-2 py-0.5 rounded border border-cyan-800/40 transition cursor-pointer"
-                >
-                  {copiedTest ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
-                  {copiedTest ? 'Copied Test' : 'Copy Test'}
-                </button>
               </div>
               <div className="p-3 bg-slate-950 overflow-x-auto">
                 <pre className="text-[11px] text-cyan-200/90 font-mono">{data.unit_test}</pre>
@@ -317,14 +297,6 @@ export const RemediationModal: React.FC<RemediationModalProps> = ({
           )}
         </div>
 
-        <button
-          onClick={() => copyToClipboard(data?.code_patch || '', false)}
-          disabled={!data}
-          className="flex items-center gap-2 px-4 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-bold transition disabled:opacity-50 cursor-pointer"
-        >
-          {copiedPatch ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-          {copiedPatch ? 'Patch Copied!' : 'Copy Code Patch'}
-        </button>
       </div>
     </div>
   );
