@@ -13,7 +13,7 @@ Logs in as two users and proves whether one can reach the other's data, from you
 
 ---
 
-## 🎯 What It Finds
+## What It Finds
 
 | Category | OWASP | What It Checks | Demo Target Example |
 |---|:---:|---|---|
@@ -25,7 +25,7 @@ Logs in as two users and proves whether one can reach the other's data, from you
 
 ---
 
-## ⚡ Quick Start
+## Quick Start
 
 ### Path A: Try It Now (Built-In Vulnerable Target)
 
@@ -71,7 +71,7 @@ Add `--mutations` to enable mutating tests (`PATCH`, `DELETE`), or `--dry-run` t
 
 ---
 
-## 🤖 GitHub Action
+## GitHub Action
 
 Run graph-guided authorization scans on every pull request with the official composite action:
 
@@ -112,7 +112,7 @@ jobs:
 
 ---
 
-## 💡 Why It's Different
+## Why It's Different
 
 - **Two-Identity Differential Proof:** An issue is marked `CONFIRMED` only when the owner's genuine data appears in the attacker's response payload. `200 OK` alone is never enough: soft-200 error pages, empty collections, and shape mismatches are downgraded to `POTENTIAL` (exit code 0) so your build never breaks on false alarms.
 - **Resource Dependency Graph:** Ingests standard OpenAPI 3.x specifications to build a Directed Acyclic Graph (DAG) connecting producers to consumers (`POST /projects` creates `{id}` $\to$ consumed by `GET /projects/{id}/export`). By propagating ownership rules along DAG edges, APIGuard reaches nested routes where isolated scanners fail—achieving **100% recall on indirect Defect B** where the baseline scored **0%**.
@@ -120,7 +120,7 @@ jobs:
 
 ---
 
-## 📊 Measured Benchmark Results
+## Measured Benchmark Results
 
 Every metric below was measured by running both scanners against the bundled demo target API (`http://127.0.0.1:8000/target`); requests are delivered in-process, and the integration tests run the same scanners over real sockets. Ground truth is loaded from `benchmarks/manifests/*.json` (never accessed by scanners during execution). The numbers come straight from [`benchmarks/results.json`](benchmarks/results.json).
 
@@ -138,7 +138,7 @@ Every metric below was measured by running both scanners against the bundled dem
 
 > **Note on Hygiene & Passive Findings:** In `Variant MISCONFIG`, APIGuard confirms 100% (3/3) of the ground-truth misconfigurations and also reports hygiene findings (missing `X-Content-Type-Options: nosniff`, missing `no-store` `Cache-Control` on authenticated sensitive data, and undocumented HTTP status codes) with **zero extra network requests**. Hygiene findings are listed under `not_scored` in the variant manifest, so they are printed but excluded from recall and precision. Passive findings are reported as CONFIRMED (observed facts) with exit code 0 by default; use `--fail-on low` or `--fail-on medium` to enforce them in CI/CD gates.
 
-### 🔬 Controlled Ablation Study
+### Controlled Ablation Study
 
 - **Graph Scanner with Propagation OFF:** the scanner stops after the main read route and never tests the nested routes, so it misses the indirect defect (**0% recall**, 0 of 1, 6 requests).
 - **Oracle Baseline (Hand-Tagged Rules on Every Route):** Matches APIGuard at 100% recall (9 requests vs 15), but requires a human to write a security rule for every route in advance.
@@ -155,12 +155,12 @@ Every metric below was measured by running both scanners against the bundled dem
 👉 **[Launch APIGuard Live Demo (GitHub Pages)](https://soul-ninja.github.io/APIGuard/)**
 
 Try APIGuard directly in your browser with zero installation:
-- ⚡ **Interactive Dependency DAG:** Explore operation and resource dependencies with Dagre auto-layout.
-- 🎯 **Real-Time Audit Replay:** Click **"RUN EXECUTION AUDIT"** to watch live SSE event propagation and node transitions.
-- 🧪 **Showcase Mode:** Click **"Showcase: all 5 checks"** in the toolbar to activate BOLA, BFLA, BOPLA, AUTH, and MISCONFIG simultaneously.
-- 🔍 **Differential Inspector:** Inspect leaked victim attributes side-by-side with reproduction cURL commands.
-- 📄 **Executive Audit Report Export:** Download formatted Markdown (`.md`) or printable HTML pentest reports.
-- 📊 **Empirical Benchmark Panel:** Review measured recall, precision, and ablation comparison tables.
+-  **Interactive Dependency DAG:** Explore operation and resource dependencies with Dagre auto-layout.
+-  **Real-Time Audit Replay:** Click **"RUN EXECUTION AUDIT"** to watch live SSE event propagation and node transitions.
+-  **Showcase Mode:** Click **"Showcase: all 5 checks"** in the toolbar to activate BOLA, BFLA, BOPLA, AUTH, and MISCONFIG simultaneously.
+-  **Differential Inspector:** Inspect leaked victim attributes side-by-side with reproduction cURL commands.
+-  **Executive Audit Report Export:** Download formatted Markdown (`.md`) or printable HTML pentest reports.
+-  **Empirical Benchmark Panel:** Review measured recall, precision, and ablation comparison tables.
 
 > **Note:** The hosted demo replays genuine engine runs recorded by [`scripts/record_demo.py`](scripts/record_demo.py). Custom OpenAPI schema ingestion and live model calls require running the engine locally.
 
@@ -178,7 +178,7 @@ Try APIGuard directly in your browser with zero installation:
 
 ---
 
-## 🛠️ System Architecture & Technology Stack
+##  System Architecture & Technology Stack
 
 ```
                      ┌──────────────────────────────────────────────┐
@@ -220,7 +220,7 @@ Try APIGuard directly in your browser with zero installation:
 
 ---
 
-## ⚖️ Safety & Architectural Guarantees
+##  Safety & Architectural Guarantees
 
 | Category | Status | Details |
 |---|:---:|---|
@@ -232,7 +232,7 @@ Try APIGuard directly in your browser with zero installation:
 
 ---
 
-## 📑 Report Formats & CI Options
+##  Report Formats & CI Options
 
 APIGuard produces three machine-readable and developer-friendly audit report formats:
 
@@ -260,7 +260,7 @@ The `--fail-on` flag controls CI exit codes based on finding severities:
 
 ---
 
-## 🎨 Design: Paper & Grace
+##  Design: Paper & Grace
 
 The dashboard uses a light pixel theme: cream paper with a faint grid, chunky black pixel type with a lime shadow, and gold and moss accents. All the scenery (ruins, a resting knight, a golden tree, a thin golden ring) lives in the banner at the top, so the working panels stay plain and easy to read. The chevron in the toolbar hides the banner to give the panels more room (the choice is remembered; the banner starts open).
 
@@ -320,7 +320,7 @@ APIGuard/
 
 ---
 
-## 🗺️ Roadmap (Future Scope)
+##  Roadmap (Future Scope)
 
 Planned, not shipped. Full detail in [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
