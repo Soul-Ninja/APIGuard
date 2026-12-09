@@ -8,7 +8,9 @@ from typing import Dict, Any, List, Optional
 from apiguard.engine.models import Finding, ScanEvent
 
 # Working directory, not the package dir: an installed package must never write into site-packages
-DB_PATH = os.environ.get("APIGUARD_DB") or str(Path.cwd() / "apiguard.db")
+DB_PATH = os.environ.get("APIGUARD_DB") or (
+    "/tmp/apiguard.db" if os.environ.get("VERCEL") else str(Path.cwd() / "apiguard.db")
+)
 
 async def init_db():
     async with aiosqlite.connect(DB_PATH) as db:
