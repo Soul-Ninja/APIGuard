@@ -153,6 +153,7 @@ Every metric below was measured by running both scanners against the bundled dem
 ## 🌐 Dashboard & Live Hosted Demo
 
 👉 **[Launch APIGuard Live Demo (GitHub Pages)](https://soul-ninja.github.io/APIGuard/)**
+👉 **[Launch APIGuard on Vercel](https://apiguard-adhyan-25.vercel.app/)**
 
 Try APIGuard directly in your browser with zero installation:
 -  **Interactive Dependency DAG:** Explore operation and resource dependencies with Dagre auto-layout.
@@ -162,7 +163,7 @@ Try APIGuard directly in your browser with zero installation:
 -  **Executive Audit Report Export:** Download formatted Markdown (`.md`) or printable HTML pentest reports.
 -  **Empirical Benchmark Panel:** Review measured recall, precision, and ablation comparison tables.
 
-> **Note:** The hosted demo replays genuine engine runs recorded by [`scripts/record_demo.py`](scripts/record_demo.py). Custom OpenAPI schema ingestion and live model calls require running the engine locally.
+> **Note:** Both hosted demos replay genuine engine runs recorded by [`scripts/record_demo.py`](scripts/record_demo.py), so they do not call a hosted FastAPI backend. The Vercel production build enables this with `VITE_DEMO=1`. Custom OpenAPI schema ingestion, scans against your own API, and live model calls require running the engine locally.
 
 ### Demo Screenshots
 
